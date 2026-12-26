@@ -14,4 +14,6 @@ class HORRORAIPROJECT_API AHorrorAIGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 	
+	virtual void StartPlay() override;
+
 };

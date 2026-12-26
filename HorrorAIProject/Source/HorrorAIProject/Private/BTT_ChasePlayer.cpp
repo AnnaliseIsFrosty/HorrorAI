@@ -3,13 +3,19 @@
 
 #include "BTT_ChasePlayer.h"
 #include "AIController.h"
+#include "StalkerCharacter.h"
+#include "StalkerController.h"
 
 EBTNodeResult::Type UBTT_ChasePlayer::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
 {
+	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Purple, TEXT("Chase Player Node"));
+
 	// If there is an owning AIController
-	if (auto owningController = Cast<AAIController>(OwnerComp.GetAIOwner()))
+	if (AStalkerController* owningController = Cast<AStalkerController>(OwnerComp.GetAIOwner()))
 	{
-		//Force the PlayerController to input "Jump"
+		AStalkerCharacter* stalker = Cast<AStalkerCharacter>(owningController->GetPawn());
+		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Purple, TEXT("Stalker Obtained"));
+
 
 		// Finish the task due to a succes
 		FinishLatentTask(OwnerComp, EBTNodeResult::Succeeded);

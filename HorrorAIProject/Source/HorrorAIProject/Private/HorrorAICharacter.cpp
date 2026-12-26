@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "Components/CapsuleComponent.h"
 #include "HorrorAICharacter.h"
+#include "Components/CapsuleComponent.h"
 
 // Sets default values
 AHorrorAICharacter::AHorrorAICharacter()
@@ -83,7 +83,7 @@ void AHorrorAICharacter::Look(const FInputActionValue& Value)
 
 	if (Controller)
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Blue, FString::Printf(TEXT("%f"),LookVal.Y));
+		//GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Blue, FString::Printf(TEXT("%f"),LookVal.Y));
 		AddControllerYawInput(LookVal.X);
 		AddControllerPitchInput(LookVal.Y);
 
